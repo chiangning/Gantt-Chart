@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A project containing tasks, metadata, and settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "The UID of the user who owns this project."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Project metadata (name, number, author, description, address, floorArea, etc.)"
+        },
+        "settings": {
+          "type": "object",
+          "description": "Project settings (startDate, viewMode, etc.)"
+        },
+        "tasks": {
+          "type": "string",
+          "description": "JSON stringified array of tasks."
+        },
+        "trades": {
+          "type": "string",
+          "description": "JSON stringified array of trade costs."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last updated timestamp."
+        }
+      },
+      "required": ["ownerId", "metadata", "settings", "tasks", "trades", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Stores user projects."
+    }
+  }
+}
